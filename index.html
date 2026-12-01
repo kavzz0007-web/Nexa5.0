@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<title>NEXA – your little companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">♡</div><div><h1>NEXA</h1><p>your little companion</p></div></div>
+  <button id="connectBtn" class="btn primary">Connect device</button>
+</header>
+
+<main>
+  <section id="home" class="view active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Your personal buddy</p>
+        <h2>Hello, sunshine! ☀️</h2>
+        <p class="sub">A little companion for your everyday life.</p>
+      </div>
+      <div class="buddy sm" data-mood="happy"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i><i class="cheek l"></i><i class="cheek r"></i></div>
+    </div>
+
+    <div class="card device">
+      <div class="devtop">
+        <div>
+          <p class="eyebrow light">Your NEXA device</p>
+          <h3 id="devTitle">Not connected</h3>
+          <p id="devSub" class="light">Connect your ESP32 to get started.</p>
+        </div>
+        <div class="devicon">♡</div>
+      </div>
+      <div class="devbot"><span><i class="dot"></i><span id="devState">Waiting for connection</span></span><button id="disBtn" class="link" style="visibility:hidden">Disconnect</button></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="ico">🕒</div><p class="eyebrow">Phone time</p><div class="big" id="clock">--:--</div><p class="muted" id="date">Loading date…</p></div>
+      <div class="card"><div class="ico" id="wxIcon">⛅</div><p class="eyebrow">Local weather</p><div class="big" id="wxTemp">--°C</div><p class="muted" id="wxDesc">Weather not loaded</p><button id="wxBtn" class="btn soft small">Get weather</button></div>
+    </div>
+
+    <div class="card pomo">
+      <p class="eyebrow">Pomodoro</p>
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle id="ring" cx="60" cy="60" r="52" class="rfg"/></svg>
+        <div class="rtxt"><b id="pTime">25:00</b><span id="pMode">Focus time</span></div>
+      </div>
+      <div class="row"><button id="pStart" class="btn primary">Start</button><button id="pSkip" class="btn soft">Skip</button><button id="pReset" class="btn soft">Reset</button></div>
+    </div>
+  </section>
+
+  <section id="buddy" class="view">
+    <p class="eyebrow">Your little friend</p>
+    <div class="card center">
+      <div class="buddy" data-mood="happy"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i><i class="cheek l"></i><i class="cheek r"></i></div>
+      <p id="buddyMsg" class="bmsg">Happy to see you!</p>
+      <div class="moods">
+        <button data-m="happy" class="on">😊 Happy</button><button data-m="love">💗 Love</button><button data-m="focus">🎯 Focus</button><button data-m="sleepy">😴 Sleepy</button><button data-m="wow">✨ Wow</button>
+      </div>
+      <p class="muted">Your mood choice is shown on the LED matrix.</p>
+    </div>
+  </section>
+
+  <section id="notes" class="view">
+    <p class="eyebrow">Notes</p>
+    <form id="noteForm" class="card formrow"><input id="noteIn" maxlength="120" placeholder="Write a little note…" autocomplete="off"><button class="btn primary">Add</button></form>
+    <ul id="noteList" class="list"></ul>
+  </section>
+
+  <section id="reminders" class="view">
+    <p class="eyebrow">Reminders</p>
+    <form id="remForm" class="card stack"><input id="remIn" maxlength="60" placeholder="Remind me to…" autocomplete="off"><input id="remAt" type="datetime-local"><button class="btn primary">Add reminder</button></form>
+    <ul id="remList" class="list"></ul>
+  </section>
+
+  <section id="alerts" class="view">
+    <p class="eyebrow">Recent alerts</p>
+    <ul id="logList" class="list"></ul>
+    <p class="eyebrow gap">Device settings</p>
+    <div class="card stack settings">
+      <label>LED brightness <input id="sBright" type="range" min="0" max="15" step="1"></label>
+      <label>Text scroll speed <input id="sSpeed" type="range" min="1" max="5" step="1"></label>
+      <label>Focus minutes <input id="sFocus" type="number" min="1" max="90"></label>
+      <label>Break minutes <input id="sBreak" type="number" min="1" max="30"></label>
+      <label class="chk"><input id="sSound" type="checkbox"> Alert sound &amp; vibration</label>
+      <label class="chk"><input id="sClock" type="checkbox"> Show phone time on LED each minute</label>
+      <div class="formrow"><input id="testTxt" maxlength="40" placeholder="Message for the LED" autocomplete="off"><button id="testBtn" class="btn soft">Send</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button class="active" data-view="home"><b>⌂</b>Home</button>
+  <button data-view="buddy"><b>♡</b>Buddy</button>
+  <button data-view="notes"><b>✎</b>Notes</button>
+  <button data-view="reminders"><b>◷</b>Reminders</button>
+  <button data-view="alerts"><b>♣</b>Alerts</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
